@@ -1,8 +1,9 @@
 # Heart Disease Risk Prediction (Clinical ML)
 
-[![Python](https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&logoColor=white)]()
-[![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E)]()
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)]()
+[![CI](https://github.com/Bgmiller50/heart-disease-ml/actions/workflows/ci.yml/badge.svg)](https://github.com/Bgmiller50/heart-disease-ml/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E)](https://scikit-learn.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 > End-to-end clinical ML pipeline: data ingestion → EDA → model training → clinical evaluation → interpretation. One-command reproducibility via `make pipeline`.
 
@@ -33,7 +34,7 @@
 |--------|-------|
 | Best model | Random Forest |
 | Test ROC-AUC | **0.958** |
-| 5-fold CV ROC-AUC | **~0.91** |
+| 5-fold CV ROC-AUC | **0.888 (±0.042)** |
 | Sensitivity (Youden threshold) | **89.3%** |
 | Specificity | **97.0%** |
 
@@ -66,7 +67,7 @@ make pipeline
 # Or step by step
 make data && make eda && make train && make evaluate && make interpret
 
-# Tests
+# Tests (also run in CI on every push and PR)
 make test
 ```
 
@@ -76,21 +77,26 @@ make test
 
 ```
 heart-disease-ml/
+├── .github/workflows/ci.yml      # Runs the test suite on every push and PR
+├── data/processed/               # Cleaned dataset (CSV)
 ├── docs/DATA_DICTIONARY.md       # Variable definitions
+├── models/                       # Model metadata + evaluation reports (JSON)
 ├── notebooks/
 │   └── 01_end_to_end_analysis.ipynb
 ├── reports/
-│   ├── PROJECT_REPORT.md         # Executive summary
+│   ├── PROJECT_REPORT.md         # Full written report
 │   ├── eda_summary.json
 │   └── figures/
 ├── src/
+│   ├── config.py                 # Paths and constants
 │   ├── load_data.py              # Ingestion
 │   ├── eda.py                    # Exploratory analysis
 │   ├── train.py                  # Model training + CV
 │   ├── evaluate.py               # Clinical metrics
 │   ├── interpret.py              # Feature importance
 │   └── run_pipeline.py           # Full orchestration
-├── tests/test_pipeline.py        # Smoke tests
+├── tests/test_pipeline.py        # Pytest smoke tests
+├── LICENSE
 ├── Makefile
 └── requirements.txt
 ```
@@ -129,6 +135,14 @@ flowchart LR
 - No external validation or fairness audit
 - Missing values imputed with median
 - Not for clinical deployment
+
+---
+
+## More projects
+
+- [Hospital Readmission ML](https://github.com/Bgmiller50/hospital-readmission-ml)
+- [Customer Churn ML](https://github.com/Bgmiller50/customer-churn-ml)
+- [Bike Demand Forecasting](https://github.com/Bgmiller50/bike-demand-forecasting)
 
 ---
 
