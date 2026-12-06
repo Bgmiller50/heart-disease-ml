@@ -79,8 +79,8 @@ Raw UCI data → clean & encode → EDA figures → train/test split (80/20, str
 
 | Model | Test ROC-AUC | 5-Fold CV ROC-AUC |
 |-------|--------------|-------------------|
-| Logistic Regression | ~0.93 | ~0.89 |
-| **Random Forest** | **0.958** | **~0.91** |
+| Logistic Regression | 0.950 | ~0.89 |
+| **Random Forest** | **0.958** | **0.888 (±0.042)** |
 
 ### Clinical metrics (test set, Youden threshold ≈ 0.64)
 

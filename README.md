@@ -34,7 +34,7 @@
 |--------|-------|
 | Best model | Random Forest |
 | Test ROC-AUC | **0.958** |
-| 5-fold CV ROC-AUC | **~0.91** |
+| 5-fold CV ROC-AUC | **0.888 (±0.042)** |
 | Sensitivity (Youden threshold) | **89.3%** |
 | Specificity | **97.0%** |
 
