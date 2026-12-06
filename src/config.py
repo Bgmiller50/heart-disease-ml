@@ -54,5 +54,13 @@ FEATURE_LABELS = {
 
 
 def rel_path(path: Path) -> str:
-    """Return a repo-relative path string for reports and metadata."""
-    return str(path.relative_to(PROJECT_ROOT))
+    """Return a repo-relative path string for reports and metadata.
+
+    Paths outside the repository (e.g. temporary test directories) are
+    returned as absolute paths.
+    """
+    path = Path(path).resolve()
+    try:
+        return str(path.relative_to(PROJECT_ROOT))
+    except ValueError:
+        return str(path)
