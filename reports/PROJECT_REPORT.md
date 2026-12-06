@@ -1,7 +1,7 @@
 # Project Report: Heart Disease Risk Prediction
 
 **Author:** Barrington Miller  
-**Date:** June 2025  
+**Date:** June 2026  
 **Repository:** [github.com/Bgmiller50/heart-disease-ml](https://github.com/Bgmiller50/heart-disease-ml)
 
 ---
